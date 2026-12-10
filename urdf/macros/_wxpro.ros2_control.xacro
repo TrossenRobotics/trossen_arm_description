@@ -30,8 +30,8 @@
 
         <xacro:if value="${ros2_control_hardware_type == 'real'}">
           <plugin>trossen_arm_hardware/TrossenArmHardwareInterface</plugin>
-          <param name="robot_model">4</param>             <!-- 4: pro -->
-          <param name="end_effector">${variant}</param>   <!-- 'base', 'leader', 'follower' -->
+          <param name="robot_model">2</param>             <!-- 2: pro -->
+          <param name="end_effector">${variant}</param>   <!-- 'follower', 'follower_compliant' -->
           <param name="ip_address">${ip_address}</param>
         </xacro:if>  <!-- ros2_control_hardware_type == 'real' -->
       </hardware>
