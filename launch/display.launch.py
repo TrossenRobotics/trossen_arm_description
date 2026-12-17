@@ -104,6 +104,7 @@ def generate_launch_description():
                 'mobile_ai',
                 'stationary_ai',
                 'workbench',
+                'rivet',
             ),
         )
     )
