@@ -85,8 +85,8 @@
       <child link="${prefix}link_1"/>
       <axis xyz="0 0 1"/>
       <limit
-        lower="${-radians(165)}"
-        upper="${radians(165)}"
+        lower="${-radians(160)}"
+        upper="${radians(160)}"
         effort="27.0"
         velocity="3.375" />
     </joint>
@@ -132,7 +132,7 @@
       <axis xyz="0 1 0"/>
       <limit
         lower="0.0"
-        upper="${radians(205)}"
+        upper="${radians(200)}"
         effort="97.0"
         velocity="3.375" />
     </joint>
@@ -178,7 +178,7 @@
       <axis xyz="0 -1 0"/>
       <limit
         lower="0.0"
-        upper="${pi}"
+        upper="${radians(175)}"
         effort="27.0"
         velocity="3.375" />
     </joint>
@@ -223,8 +223,8 @@
       <child link="${prefix}link_4"/>
       <axis xyz="0 -1 0"/>
       <limit
-        lower="-${pi / 2}"
-        upper="${pi / 2}"
+        lower="${-radians(85)}"
+        upper="${radians(85)}"
         effort="7.0"
         velocity="7.0" />
     </joint>
@@ -269,8 +269,8 @@
       <child link="${prefix}link_5"/>
       <axis xyz="0 0 -1"/>
       <limit
-        lower="-${pi / 2}"
-        upper="${pi / 2}"
+        lower="${-radians(85)}"
+        upper="${radians(85)}"
         effort="7.0"
         velocity="7.0" />
     </joint>
@@ -315,8 +315,8 @@
       <child link="${prefix}link_6"/>
       <axis xyz="1 0 0"/>
       <limit
-        lower="${-radians(115)}"
-        upper="${radians(115)}"
+        lower="${-radians(110)}"
+        upper="${radians(110)}"
         effort="7.0"
         velocity="7.0" />
     </joint>
@@ -363,7 +363,7 @@
       <axis xyz="0 -1 0"/>
       <limit
         lower="0.0"
-        upper="0.045"
+        upper="0.044"
         effort="400.0"
         velocity="0.0875" />
     </joint>
@@ -409,7 +409,7 @@
       <axis xyz="0 1 0"/>
       <limit
         lower="0.0"
-        upper="0.045"
+        upper="0.044"
         effort="400.0"
         velocity="0.0875" />
     </joint>
