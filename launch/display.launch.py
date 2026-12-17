@@ -103,6 +103,7 @@ def generate_launch_description():
                 'wxpro',
                 'mobile_ai',
                 'stationary_ai',
+                'workbench',
             ),
         )
     )
