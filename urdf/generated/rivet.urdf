@@ -1,5 +1,138 @@
 <?xml version="1.0" ?>
 <robot name="rivet">
+  <ros2_control name="TrossenBaseHardwareInterface" type="system">
+    <hardware>
+      <plugin>trossen_base_hardware/TrossenBaseHardwareInterface</plugin>
+      <param name="wheel_radius">0.0535</param>
+      <param name="lidar_topic">lidar/points</param>
+    </hardware>
+    <joint name="lift">
+      <command_interface name="velocity"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="fl_pivot">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="fl_drive">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="fr_pivot">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="fr_drive">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="b_pivot">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="b_drive">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <!-- IMU (imu_sensor_broadcaster), in imu_link frame: orientation (yaw only),
+           angular_velocity (rad/s), linear_acceleration (m/s^2, z includes gravity) -->
+    <sensor name="imu">
+      <state_interface name="orientation.x">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="orientation.y">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="orientation.z">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="orientation.w">
+        <param name="initial_value">1.0</param>
+      </state_interface>
+      <state_interface name="angular_velocity.x">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="angular_velocity.y">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="angular_velocity.z">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="linear_acceleration.x">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="linear_acceleration.y">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="linear_acceleration.z">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </sensor>
+    <!-- Battery (battery_state_broadcaster): voltage (V), current (A, positive = discharging),
+           percentage (0-100), temperature (deg C), power_supply_status (sensor_msgs/BatteryState) -->
+    <sensor name="battery">
+      <state_interface name="battery_voltage">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="battery_current">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="battery_percentage">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="battery_temperature">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="battery_power_supply_status">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </sensor>
+    <!-- Base velocity command (base frame) and odometry: position_* in world frame (m, rad),
+           velocity_* in base frame (m/s, rad/s) -->
+    <gpio name="base">
+      <command_interface name="velocity_x"/>
+      <command_interface name="velocity_y"/>
+      <command_interface name="velocity_yaw"/>
+      <state_interface name="position_x">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="position_y">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="position_yaw">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity_x">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity_y">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity_yaw">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </gpio>
+  </ros2_control>
   <link name="base_link">
     <inertial>
       <origin rpy="0 0 0" xyz="-0.0332838 0.00387668 0.198466"/>
@@ -25,12 +158,18 @@
     <parent link="base_footprint"/>
     <child link="base_link"/>
   </joint>
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.0551 0.0151  0.0365"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
   <joint name="lift" type="prismatic">
     <origin rpy="0 0 0" xyz="0.165 0.0 0.181"/>
     <parent link="base_link"/>
     <child link="lift_link"/>
     <axis xyz="0 0 1"/>
-    <limit effort="2845" lower="0.0" upper="0.858" velocity="0.3"/>
+    <limit effort="2845" lower="0.0" upper="0.865" velocity="0.3"/>
   </joint>
   <link name="lift_link">
     <inertial>
@@ -51,6 +190,12 @@
       </geometry>
     </collision>
   </link>
+  <link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed">
+    <origin rpy="0 0 1.5707963267948966" xyz="0.2549 0 0.0896"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
   <joint name="cam_high_mount_joint" type="fixed">
     <origin rpy="0 0.436332 0" xyz="0.0906 0 0.3267"/>
     <parent link="lift_link"/>
@@ -268,6 +413,11 @@
     <origin rpy="0 0 0" xyz="0.0615 -0.275 0.031"/>
     <parent link="lift_link"/>
     <child link="follower_right_base_link"/>
+  </joint>
+  <joint name="follower_left_mount_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0615 0.275 0.031"/>
+    <parent link="lift_link"/>
+    <child link="follower_left_base_link"/>
   </joint>
   <link name="follower_right_base_link">
     <inertial>
@@ -631,11 +781,6 @@
     <parent link="follower_right_wrist_right_camera_frame"/>
     <child link="follower_right_wrist_right_camera_frame_optical"/>
     <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0"/>
-  </joint>
-  <joint name="follower_left_mount_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0.0615 0.275 0.031"/>
-    <parent link="lift_link"/>
-    <child link="follower_left_base_link"/>
   </joint>
   <link name="follower_left_base_link">
     <inertial>
