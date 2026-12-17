@@ -102,6 +102,8 @@ def generate_launch_description():
                 'wxai',
                 'wxpro',
                 'wxcore',
+                'glide_left',
+                'glide_right',
                 'mobile_ai',
                 'stationary_ai',
                 'workbench',
