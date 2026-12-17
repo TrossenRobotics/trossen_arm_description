@@ -278,7 +278,7 @@
     <link name="${prefix}link_6">
       <inertial>
         <origin
-          xyz="0.06411563 -0.00006088 -0.00005909"
+          xyz="0.05911563 -0.00006088 -0.00005909"
           rpy="0 0 0" />
         <mass value="0.85080516"/>
         <inertia
@@ -309,7 +309,7 @@
 
     <joint name="${prefix}joint_5" type="revolute">
       <origin
-        xyz="-0.009 0.0 -0.048"
+        xyz="-0.004 0.0 -0.048"
         rpy="0 0 0" />
       <parent link="${prefix}link_5"/>
       <child link="${prefix}link_6"/>
@@ -324,15 +324,15 @@
     <link name="${prefix}carriage_right">
       <inertial>
         <origin
-          xyz="0.03106160 0.00949646 0.01621801"
+          xyz="-0.00999646 0.03331160 0.01621801"
           rpy="0 0 0" />
         <mass value="0.04864761"/>
         <inertia
-          ixx="0.0000066990"
-          ixy="-0.0000034721"
-          ixz="-0.0000064387"
-          iyy="0.0000279856"
-          iyz="-0.0000011339"
+          ixx="0.0000279856"
+          ixy="0.0000034721"
+          ixz="0.0000011339"
+          iyy="0.0000066990"
+          iyz="-0.0000064387"
           izz="0.0000239751"/>
       </inertial>
       <visual>
@@ -355,12 +355,12 @@
 
     <joint name="${prefix}right_carriage_joint" type="prismatic">
       <origin
-        xyz="0.1265 -0.0225 0"
-        rpy="0 0 ${pi / 2}" />
+        xyz="0.122 -0.02475 0"
+        rpy="0 0 0" />
       <parent link="${prefix}link_6"/>
       <child link="${prefix}carriage_right"/>
       <mimic joint="${prefix}left_carriage_joint"/>
-      <axis xyz="-1 0 0"/>
+      <axis xyz="0 -1 0"/>
       <limit
         lower="0.0"
         upper="0.045"
@@ -371,15 +371,15 @@
     <link name="${prefix}carriage_left">
       <inertial>
         <origin
-          xyz="0.03106160 0.00950020 0.01621801"
+          xyz="-0.01000020 -0.03331160 -0.01621801"
           rpy="0 0 0" />
         <mass value="0.04864761"/>
         <inertia
-          ixx="0.0000066935"
+          ixx="0.0000279856"
           ixy="-0.0000034795"
-          ixz="-0.0000064387"
-          iyy="0.0000279856"
-          iyz="-0.0000011425"
+          ixz="-0.0000011425"
+          iyy="0.0000066935"
+          iyz="-0.0000064387"
           izz="0.0000239796"/>
       </inertial>
       <visual>
@@ -402,11 +402,11 @@
 
     <joint name="${prefix}left_carriage_joint" type="prismatic">
       <origin
-        xyz="0.1265 0.0225 0"
-        rpy="${pi} 0 -${pi / 2}" />
+        xyz="0.122 0.02475 0"
+        rpy="0 0 0" />
       <parent link="${prefix}link_6"/>
       <child link="${prefix}carriage_left"/>
-      <axis xyz="-1 0 0"/>
+      <axis xyz="0 1 0"/>
       <limit
         lower="0.0"
         upper="0.045"
@@ -417,16 +417,16 @@
     <link name="${prefix}gripper_left">
       <inertial>
         <origin
-          xyz="0.00057441 -0.00002182 0.02376884"
+          xyz="0.02326884 -0.00282441 0.00002182"
           rpy="0 0 0" />
         <mass value="0.04068076"/>
         <inertia
-          ixx="0.0000256325"
-          ixy="-0.0000000025"
-          ixz="-0.0000041504"
-          iyy="0.0000262673"
-          iyz="-0.0000000122"
-          izz="0.0000046197"/>
+          ixx="0.0000046197"
+          ixy="0.0000041504"
+          ixz="0.0000000122"
+          iyy="0.0000256325"
+          iyz="-0.0000000025"
+          izz="0.0000262673"/>
       </inertial>
       <visual>
         <origin
@@ -449,7 +449,7 @@
     <joint name="${prefix}left_gripper_joint" type="fixed">
       <origin
         xyz="0 0 0"
-        rpy="${pi / 2} 0 0" />
+        rpy="0 0 0" />
       <parent link="${prefix}carriage_left"/>
       <child link="${prefix}gripper_left"/>
     </joint>
@@ -457,16 +457,16 @@
     <link name="${prefix}gripper_right">
       <inertial>
         <origin
-          xyz="0.00057441 -0.00002182 0.02376884"
+          xyz="0.02326884 0.00282441 -0.00002182"
           rpy="0 0 0" />
         <mass value="0.04068076"/>
         <inertia
-          ixx="0.0000256325"
-          ixy="-0.0000000025"
-          ixz="-0.0000041504"
-          iyy="0.0000262673"
-          iyz="-0.0000000122"
-          izz="0.0000046197"/>
+          ixx="0.0000046197"
+          ixy="-0.0000041504"
+          ixz="-0.0000000122"
+          iyy="0.0000256325"
+          iyz="-0.0000000025"
+          izz="0.0000262673"/>
       </inertial>
       <visual>
         <origin
@@ -489,7 +489,7 @@
     <joint name="${prefix}right_gripper_joint" type="fixed">
       <origin
         xyz="0 0 0"
-        rpy="${pi / 2} 0 0" />
+        rpy="0 0 0" />
       <parent link="${prefix}carriage_right"/>
       <child link="${prefix}gripper_right"/>
     </joint>
@@ -498,7 +498,7 @@
 
     <joint name="${prefix}ee_gripper" type="fixed">
       <origin
-        xyz="0.218 0 0"
+        xyz="0.212 0 0"
         rpy="0 0 0" />
       <parent link="${prefix}link_6"/>
       <child link="${prefix}ee_gripper_link"/>
@@ -538,7 +538,7 @@
 
     <joint name="${prefix}camera_mount_joint" type="fixed">
       <origin
-        xyz="0.102 0 0"
+        xyz="0.097 0 0"
         rpy="0 0 0" />
       <parent link="${prefix}link_6"/>
       <child link="${prefix}camera_mount"/>
@@ -546,7 +546,7 @@
 
     <xacro:zed_camera name="${prefix}wrist" model="zedxnano" parent="${prefix}link_6">
       <origin
-        xyz="0.091112 0 0.057797"
+        xyz="0.086112 0 0.057797"
         rpy="0 0.436332 0" />
     </xacro:zed_camera>
 
