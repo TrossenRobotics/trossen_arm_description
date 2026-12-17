@@ -102,6 +102,7 @@ def generate_launch_description():
                 'wxai',
                 'wxpro',
                 'wxcore',
+                'wxheavy',
                 'glide_left',
                 'glide_right',
                 'mobile_ai',

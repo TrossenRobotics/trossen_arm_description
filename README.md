@@ -23,7 +23,7 @@ source install/setup.bash
 ros2 launch trossen_arm_description display.launch.py robot_model:=wxpro
 ```
 
-`robot_model` is one of `wxai`, `wxpro`, `wxcore`, `glide_left`, `glide_right`, `mobile_ai`, `stationary_ai`, `workbench`, `rivet`.
+`robot_model` is one of `wxai`, `wxpro`, `wxcore`, `wxheavy`, `glide_left`, `glide_right`, `mobile_ai`, `stationary_ai`, `workbench`, `rivet`.
 
 To generate urdf description from xacro description
 
