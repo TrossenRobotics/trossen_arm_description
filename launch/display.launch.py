@@ -101,6 +101,7 @@ def generate_launch_description():
             choices=(
                 'wxai',
                 'wxpro',
+                'wxcore',
                 'mobile_ai',
                 'stationary_ai',
                 'workbench',
